@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "Llama Block",
+  "version": "0.1",
+
+  "description": "Removes LLM prose from tech feed aggregators.",
+
+  "permissions": ["storage"],
+  "host_permissions": [
+    "*://r2.llama-block.com/*"
+  ],
+
+  "icons": {
+    "48": "icon.png"
+  },
+
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "llama-block@ochagavia.nl",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  },
+
+
+  "action": {
+    "default_icon": "icon.png",
+    "default_title": "Llama Block",
+    "default_popup": "controls.html"
+  },
+
+  "web_accessible_resources" : [],
+
+  "content_scripts": [
+    {
+      "matches": ["*://news.ycombinator.com/*"],
+      "js": ["llama-block-hn.js"],
+      "css": ["llamablock-style.css"]
+    },
+    {
+      "matches": ["*://lobste.rs/*"],
+      "js": ["llama-block-lobsters.js"],
+      "css": ["llamablock-style.css"]
+    }
+  ]
+}

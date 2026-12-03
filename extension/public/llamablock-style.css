@@ -1,0 +1,19 @@
+/* HN Title strike-through */
+.llama-block-flag .llama-block-match .titleline {
+  text-decoration: line-through
+}
+
+/* Lobsters Title strike-through */
+.llama-block-flag .llama-block-match h2.link {
+  text-decoration: line-through
+}
+
+/* HN & Lobsters Block */
+.llama-block-block .llama-block-match {
+  display: none;
+}
+
+/* Only show the block message when the mode is not 'flag'. */
+.llama-block-flag #llama-block-message {
+  display: none;
+}
